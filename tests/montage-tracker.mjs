@@ -91,4 +91,16 @@ assert.equal(n.heroes.length, 1);
 assert.deepEqual(n.heroes[0].skills, []);
 assert.deepEqual(normalizeMontage(undefined), defaultMontageState());
 assert.equal(removeHero(n, "u").heroes.length, 0);
+// 1.2.2: the roll form has a Cancel action and is reset when the window closes.
+{
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/fixes/montage-tracker.mjs", import.meta.url), "utf8");
+  const hbs = readFileSync(new URL("../templates/montage-tracker.hbs", import.meta.url), "utf8");
+  const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+  assert.ok(/cancelRoll:\s*MontageTracker\.#onCancelRoll/.test(src), "cancelRoll action registered");
+  assert.ok(/#onCancelRoll\(\)\s*\{\s*this\.rollFor = null;/.test(src), "cancel clears rollFor");
+  assert.ok(/_onClose\(options\)\s*\{[^}]*this\.rollFor = null;/.test(src), "close clears rollFor");
+  assert.ok(hbs.includes('data-action="cancelRoll"'), "template has the cancel button");
+  assert.ok(lang.DSLF.Montage.CancelRoll, "lang key");
+}
 console.log("MONTAGE TRACKER TESTS PASSED");

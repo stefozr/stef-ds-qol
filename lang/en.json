@@ -141,6 +141,7 @@
       "Characteristic": "Characteristic",
       "TestDifficulty": "Test difficulty",
       "Roll": "Roll",
+      "CancelRoll": "Cancel",
       "DropHint": "Drop heroes here",
       "AddParty": "Add the party's heroes",
       "ResetCounters": "Restart (counters, rounds, used skills)",

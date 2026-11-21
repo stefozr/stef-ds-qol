@@ -6,29 +6,29 @@
 }
 
 /* Portrait left of the name, spanning the name and the "To:" / flavor lines. */
-.chat-message.dslf-has-token > .message-header {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   column-gap: 0.5rem;
   align-items: center;
 }
 
-.chat-message.dslf-has-token > .message-header > * {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > * {
   grid-column: 2 / -1;
 }
 
-.chat-message.dslf-has-token > .message-header > .message-sender {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > .message-sender {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
 
-.chat-message.dslf-has-token > .message-header > .message-metadata {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > .message-metadata {
   grid-column: 3;
   grid-row: 1;
 }
 
-.chat-message.dslf-has-token > .message-header > .dslf-speaker-token {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > .dslf-speaker-token {
   grid-column: 1;
   grid-row: 1 / span 2;
   align-self: start;
@@ -42,10 +42,15 @@
   background: rgb(0 0 0 / 0.15);
 }
 
-.chat-message.dslf-has-token > .message-header > .dslf-speaker-token.ring {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > .dslf-speaker-token.ring {
   border-radius: 50%;
 }
 
-.chat-message.dslf-has-token > .message-header > .dslf-speaker-token[data-token-id] {
+.chat-message.dslf-has-token:not(.dsbl-speech) > .message-header > .dslf-speaker-token[data-token-id] {
   cursor: pointer;
+}
+
+/* Battle Log "compact speech" lines draw their own face (and float the header): no portrait, no header grid. */
+.chat-message.dsbl-speech .dslf-speaker-token {
+  display: none;
 }

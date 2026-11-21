@@ -98,6 +98,7 @@
         {{#each ../testDifficulties}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
       </select>
       <button type="button" class="dslf-tr-go" data-action="roll"><i class="fa-solid fa-dice-d10" inert></i> {{localize "DSLF.Montage.Roll"}}</button>
+      <button type="button" class="dslf-tr-cancel" data-action="cancelRoll" data-tooltip="DSLF.Montage.CancelRoll" aria-label="{{localize 'DSLF.Montage.CancelRoll'}}"><i class="fa-solid fa-xmark" inert></i></button>
     </li>
     {{/if}}
     {{/each}}

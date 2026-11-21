@@ -2,6 +2,17 @@
 
 All notable changes to this module are listed here, newest first.
 
+## [1.2.2] - 2026-11-16
+
+### Changed
+- Verified with Draw Steel 1.2.2 and Combat Tools 2.2.4.
+
+### Fixed
+- Chat cards: a speaker portrait no longer floats over the text of a Battle Log "compact speech" line. Those lines
+  keep Battle Log's own inline face; the player colour still shows.
+- Montage tracker: the roll form (characteristic and difficulty) can be closed again with a new Cancel button next
+  to Roll, and it no longer stays open when the window is closed and reopened.
+
 ## [1.2.1] - 2026-11-10
 
 ### Changed

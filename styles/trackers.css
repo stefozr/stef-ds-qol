@@ -354,6 +354,17 @@
   border: 1px solid currentColor;
 }
 
+.dslf-tracker .dslf-tr-panel .dslf-tr-cancel {
+  flex: 0 0 auto;
+  padding: 0 0.5rem;
+  color: var(--dslf-tr-dim);
+  border: 1px solid currentColor;
+}
+
+.dslf-tracker .dslf-tr-panel .dslf-tr-cancel:hover {
+  color: var(--dslf-tr-bad);
+}
+
 .dslf-tracker .dslf-tr-section-title {
   margin: 0.2rem 0 0.1rem;
   padding: 0 0 0.1rem;

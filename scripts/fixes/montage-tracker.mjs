@@ -331,6 +331,7 @@ function defineApp() {
         removeHero: MontageTracker.#onRemoveHero,
         openRoll: MontageTracker.#onOpenRoll,
         roll: MontageTracker.#onRoll,
+        cancelRoll: MontageTracker.#onCancelRoll,
         award: () => awardVictories(),
         addParty: () => addParty(),
         rules: () => openRulesPage("montageTest"),
@@ -499,6 +500,11 @@ function defineApp() {
       this.render();
     }
 
+    static #onCancelRoll() {
+      this.rollFor = null;
+      this.render();
+    }
+
     static async #onRoll(event, target) {
       const uuid = this.rollFor;
       if (!uuid) return;
@@ -509,6 +515,7 @@ function defineApp() {
 
     _onClose(options) {
       super._onClose(options);
+      this.rollFor = null;
       tracker.closed(this);
     }
   };

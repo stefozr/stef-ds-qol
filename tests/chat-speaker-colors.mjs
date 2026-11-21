@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { pickSpeakerUser, speakerImage, unusableImage } from "../scripts/fixes/chat-speaker-colors.mjs";
+import { isBattleLogSpeech, pickSpeakerUser, speakerImage, unusableImage } from "../scripts/fixes/chat-speaker-colors.mjs";
 
 // Color owner: assigned character first, then player owners (active first), then the author.
 assert.equal(pickSpeakerUser({ characterUserIds: ["p1"], ownerUserIds: ["p2"], authorId: "gm" }), "p1", "assigned character wins");
@@ -35,5 +35,17 @@ assert.equal(speakerImage({ prototype: blankTok, actorImg: DEF, defaultToken: DE
   const { readFileSync } = await import("node:fs");
   const src = readFileSync(new URL("../scripts/fixes/chat-speaker-colors.mjs", import.meta.url), "utf8");
   assert.ok(!/\.loading\s*=\s*["']lazy["']/.test(src), "speaker portrait must not be lazy-loaded");
+}
+// 1.2.2: Battle Log compact speech lines get no portrait (it draws its own face inline).
+{
+  const el = (classes = [], dataset = {}) => ({ classList: { contains: c => classes.includes(c) }, dataset });
+  assert.equal(isBattleLogSpeech(el(["chat-message", "dsbl-speech"])), true, "speech class");
+  assert.equal(isBattleLogSpeech(el(["chat-message"], { dsblSpeech: "1" })), true, "speech dataset");
+  assert.equal(isBattleLogSpeech(el(["chat-message"])), false, "normal card");
+  assert.equal(isBattleLogSpeech(null), false);
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/fixes/chat-speaker-colors.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes(':scope > .message-header'), "header lookup is scoped to the message's own header");
+  assert.ok(!/li\.querySelector\("\.message-header"\)/.test(src), "no unscoped header lookup");
 }
 console.log("CHAT SPEAKER COLORS TESTS PASSED");

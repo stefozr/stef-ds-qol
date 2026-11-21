@@ -43,6 +43,14 @@ export function pickSpeakerUser({ characterUserIds = [], ownerUserIds = [], acti
   return authorId ?? null;
 }
 
+/**
+ * Battle Log "compact speech" line (it draws its own face inline and hides the header): no portrait of ours.
+ * Takes anything shaped like an element: `{ classList, dataset }`.
+ */
+export function isBattleLogSpeech(li) {
+  return !!(li?.classList?.contains("dsbl-speech") || li?.dataset?.dsblSpeech);
+}
+
 const VIDEO = /\.(webm|mp4|m4v|ogv|ogg)(\?.*)?$/i;
 
 /** Missing, wildcard, video or Foundry's default silhouette: not usable as a portrait. */
@@ -105,7 +113,7 @@ function colorOf(user) {
 
 /** Undo what applyMessage did (for in-place refreshes). */
 function clear(li) {
-  li.querySelector(`.message-header > .${IMG_CLASS}`)?.remove();
+  li.querySelector(`:scope > .message-header > .${IMG_CLASS}`)?.remove();
   li.classList.remove(TOKEN_CLASS);
   if (li.classList.contains(CLASS)) {
     li.classList.remove(CLASS);
@@ -134,7 +142,8 @@ function applyMessage(message, li) {
   }
 
   if (setting(PORTRAITS)) {
-    const header = li.querySelector(".message-header");
+    // Battle Log speech lines keep their own inline face; the speaker colour above still applies.
+    const header = isBattleLogSpeech(li) ? null : li.querySelector(":scope > .message-header");
     const token = speakerToken(message);
     const image = speakerImage({ token, prototype: actor.prototypeToken, actorImg: actor.img });
     if (header && image) {
