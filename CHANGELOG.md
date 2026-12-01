@@ -2,6 +2,12 @@
 
 All notable changes to this module are listed here, newest first.
 
+## [1.2.3] - 2026-12-01
+
+### Changed
+- Verified with Draw Steel 1.2.3 and Combat Tools 2.2.7.1 (no more "not a verified version" warning for it).
+- Source citations of Combat Tools and the system refreshed for the new versions (comments only).
+
 ## [1.2.2] - 2026-11-16
 
 ### Changed

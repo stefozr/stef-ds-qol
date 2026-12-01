@@ -9,7 +9,7 @@
  * are on the *currently viewed* canvas. Any other group is skipped silently while the banner still
  * says "labels applied". A failed ActiveEffect creation is swallowed into a `console.warn`
  * (`DSCT | SL | failed to create label`). The label payload also carries `system.filters`, a key
- * that only exists on the `abilityModifier` effect type, not on `base` (draw-steel.mjs:1019-1041 /
+ * that only exists on the `abilityModifier` effect type, not on `base` (draw-steel.mjs:1033-1055 /
  * 1186), which is the prime suspect for such a swallowed validation error.
  *
  * Mechanism: GM-only guard. After `combatStart` (once DSCT's dialog is closed), on `canvasReady`

@@ -6,7 +6,7 @@
  *
  * Cause: core `ChatMessage#renderHTML` sets `borderColor` only for `CHAT_MESSAGE_STYLES.OOC` (author color,
  * client/documents/chat-message.mjs:442), and the system's `StandardModel#renderHTML` / `#renderFrame`
- * (draw-steel.mjs:14750-14808) applies `options.borderColor` only when one is passed, which never happens for
+ * (draw-steel.mjs:14780-14819) applies `options.borderColor` only when one is passed, which never happens for
  * in-character cards.
  *
  * Mechanism: a `renderChatMessageHTML` pass on messages with a speaker actor (not OOC):

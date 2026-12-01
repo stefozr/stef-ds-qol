@@ -8,10 +8,10 @@
  *
  * Cause (Draw Steel 1.1.2): each document builds its pseudo-collections once, in
  * `DrawSteelDocument#_configure` (draw-steel.mjs:127-140), and each `ModelCollection` keeps a
- * non-writable reference to the source object at its field path (`_source`, draw-steel.mjs:9215-9223).
+ * non-writable reference to the source object at its field path (`_source`, draw-steel.mjs:9236-9244).
  * "Update from compendium" writes `system` as a `ForcedReplacement`, so the document's
  * `_source.system` becomes a new object. The collection still points at the old one, and
- * `ModelCollection#initialize` (draw-steel.mjs:9380-9396) rebuilds the list from that stale object on
+ * `ModelCollection#initialize` (draw-steel.mjs:9401-9417) rebuilds the list from that stale object on
  * every later update.
  *
  * Mechanism: after every update of an Item, Actor or ChatMessage, each pseudo-collection whose `_source`

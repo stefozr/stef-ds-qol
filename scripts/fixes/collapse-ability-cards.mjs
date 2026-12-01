@@ -5,7 +5,7 @@
  * effect paragraphs, power-roll tiers) and floods the log. dnd5e has "Collapse Item Cards in Chat";
  * Draw Steel 1.1.2 has nothing comparable.
  *
- * Card structure (draw-steel.mjs:19778-19805, AbilityModel#toEmbed :6125-6149,
+ * Card structure (draw-steel.mjs:19823-19850, AbilityModel#toEmbed :6125-6149,
  * templates/embeds/item/ability.hbs): the ability-use message part renders a
  * `document-embed.draw-steel.ability` whose first child is `<h5>Name</h5>`, followed by
  * `section.metadata` (resource, flavor, keywords/type/distance/target/trigger), `section.effect.before`,
